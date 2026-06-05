@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: financeapp
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/financeapp
+    username: financeapp
+    password: financeapp
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+security:
+  jwt:
+    secret: ${JWT_SECRET}
+    expiration-ms: 86400000
+
+springdoc:
+  swagger-ui:
+    enabled: true
+  api-docs:
+    enabled: true
+
+server:
+  port: 8080
+

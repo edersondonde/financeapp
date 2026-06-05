@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: financeapp-postgres
+    environment:
+      POSTGRES_DB: financeapp
+      POSTGRES_USER: financeapp
+      POSTGRES_PASSWORD: financeapp
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
